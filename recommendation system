@@ -1,0 +1,39 @@
+print("===================================")
+print("     MOVIE RECOMMENDATION SYSTEM")
+print("===================================")
+
+movies = {
+    "action": ["Avengers", "John Wick", "Batman", "Mission Impossible"],  
+    "comedy": ["Mr Bean", "The Mask", "Friends", "Home Alone"],
+    "horror": ["Conjuring", "Nun", "Insidious", "Annabelle"],
+    "romance": ["Titanic", "La La Land", "The Notebook", "Your Name"],
+    "science fiction": ["Interstellar", "Inception", "Avatar", "The Matrix"]
+}
+
+# This loop keeps the system running continuously
+while True:
+    print("\nAvailable Genres:")
+    print("- Action")
+    print("- Comedy")
+    print("- Horror")
+    print("- Romance")
+    print("- Science Fiction")
+    print("- Quit (To exit the program)") # Added an exit option
+    
+    genre = input("\nEnter your favorite genre: ").lower().strip()
+    
+    # Check if the user wants to leave first
+    if genre == "quit":
+        break
+        
+    elif genre in movies:
+        print("\nRecommended Movies For You:\n")
+        # Using enumerate() makes your counting loop much cleaner!
+        for count, movie in enumerate(movies[genre], 1):
+            print(f"{count}. {movie}")
+    else:
+        print("\nSorry! Genre not available. Please try again.")
+        
+    print("\n" + "="*35) # Visual divider for the next round!
+
+print("\nThank you for using the Movie Recommendation System! Goodbye!")
